@@ -1,0 +1,2 @@
+D:/beauty_salon_app/android/app/.cxx/Debug/1mi5x4b5/x86_64/CMakeFiles/edit_cache.dir
+D:/beauty_salon_app/android/app/.cxx/Debug/1mi5x4b5/x86_64/CMakeFiles/rebuild_cache.dir

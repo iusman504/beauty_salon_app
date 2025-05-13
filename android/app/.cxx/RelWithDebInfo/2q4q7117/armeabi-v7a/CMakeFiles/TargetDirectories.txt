@@ -1,0 +1,2 @@
+D:/beauty_salon_app/android/app/.cxx/RelWithDebInfo/2q4q7117/armeabi-v7a/CMakeFiles/edit_cache.dir
+D:/beauty_salon_app/android/app/.cxx/RelWithDebInfo/2q4q7117/armeabi-v7a/CMakeFiles/rebuild_cache.dir
