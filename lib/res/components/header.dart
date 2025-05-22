@@ -22,7 +22,7 @@ class Header extends StatefulWidget {
 class _HeaderState extends State<Header> {
   TextEditingController searchController = TextEditingController();
 
-  bool  _showSecondText = false;
+  bool _showSecondText = false;
 
   @override
   void initState() {
@@ -61,7 +61,7 @@ class _HeaderState extends State<Header> {
                 width: widthX * 0.03,
               ),
               Text(
-                'Hi There',
+                'Hi ${profileProvider.name} ',
                 style: mediumTextStyle.copyWith(
                     fontSize: widthX * 0.058, color: AppColors.primaryColor),
               ),
@@ -81,15 +81,16 @@ class _HeaderState extends State<Header> {
                 border: Border.all(color: AppColors.primaryColor, width: 3),
                 shape: BoxShape.circle),
           ),
-
         ),
         Positioned(
           left: widthX * 0.82,
           top: heightX * 0.067,
           child: GestureDetector(
               onTap: () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => const ProfileScreen()));
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const ProfileScreen()));
               },
               child: Container(
                 height: heightX * 0.06,
@@ -114,63 +115,69 @@ class _HeaderState extends State<Header> {
         Positioned(
           top: heightX * 0.12,
           child: Padding(
-            padding:  EdgeInsets.only(left: widthX * 0.05, top: _showSecondText==false ?widthX * 0.07: widthX * 0.02),
+            padding: EdgeInsets.only(
+                left: widthX * 0.05,
+                top: _showSecondText == false ? widthX * 0.07 : widthX * 0.02),
             child: Column(
               children: [
                 AnimatedTextKit(
                   totalRepeatCount: 1,
-                //  repeatForever: true,
+                  //  repeatForever: true,
                   isRepeatingAnimation: true,
                   animatedTexts: [
                     WavyAnimatedText(
-                      textStyle: primaryTextStyle.copyWith(color: AppColors.primaryColor, fontSize: 25, fontFamily: 'Canterbury'),
-
+                      textStyle: primaryTextStyle.copyWith(
+                          color: AppColors.primaryColor,
+                          fontSize: 25,
+                          fontFamily: 'Canterbury'),
                       speed: const Duration(milliseconds: 250),
                       'Welcome To Beautilly',
                     ),
-
                   ],
                   onFinished: () {
-
-                      setState(() {
-                        _showSecondText = true;
-                        print(_showSecondText);
-                      });
-
+                    setState(() {
+                      _showSecondText = true;
+                      print(_showSecondText);
+                    });
                   },
                 ),
-
-                if(_showSecondText)
-
-                AnimatedTextKit(
-                  repeatForever: true,
-                  isRepeatingAnimation: true,
-
-                  animatedTexts: [
-
-                    TypewriterAnimatedText(
-                      textStyle: primaryTextStyle.copyWith(color: AppColors.secondaryColor, fontSize: 25, fontFamily: 'Canterbury'),
-                       cursor: '',
-                      speed: const Duration(milliseconds: 50),
-                      'Experience Elegance',
-                    ),
-                    TypewriterAnimatedText(
-                      textStyle: primaryTextStyle.copyWith(color: AppColors.secondaryColor, fontSize: 25, fontFamily: 'Canterbury'),
-                       cursor: '',
-                      speed: const Duration(milliseconds: 50),
-                      'Transform Your Look',
-                    ),
-                    TypewriterAnimatedText(
-                      textStyle: primaryTextStyle.copyWith(color: AppColors.secondaryColor, fontSize: 25, fontFamily: 'Canterbury'),
-                       cursor: '',
-                      speed: const Duration(milliseconds: 50),
-                      'Empower Your  Glow',
-                    ),
-                  ],
-                  onTap: () {
-                    print("Tap Event");
-                  },
-                ),
+                if (_showSecondText)
+                  AnimatedTextKit(
+                    repeatForever: true,
+                    isRepeatingAnimation: true,
+                    animatedTexts: [
+                      TypewriterAnimatedText(
+                        textStyle: primaryTextStyle.copyWith(
+                            color: AppColors.secondaryColor,
+                            fontSize: 25,
+                            fontFamily: 'Canterbury'),
+                        cursor: '',
+                        speed: const Duration(milliseconds: 50),
+                        'Experience Elegance',
+                      ),
+                      TypewriterAnimatedText(
+                        textStyle: primaryTextStyle.copyWith(
+                            color: AppColors.secondaryColor,
+                            fontSize: 25,
+                            fontFamily: 'Canterbury'),
+                        cursor: '',
+                        speed: const Duration(milliseconds: 50),
+                        'Transform Your Look',
+                      ),
+                      TypewriterAnimatedText(
+                        textStyle: primaryTextStyle.copyWith(
+                            color: AppColors.secondaryColor,
+                            fontSize: 25,
+                            fontFamily: 'Canterbury'),
+                        cursor: '',
+                        speed: const Duration(milliseconds: 50),
+                        'Empower Your  Glow',
+                      ),
+                    ],
+                    onTap: () {
+                      print("Tap Event");
+                    },
+                  ),
               ],
             ),
           ),
